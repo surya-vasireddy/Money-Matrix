@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Money Matrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* General body styling for font, background, and text color */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ecf0f1;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Header styling for layout, padding, background, and shadow */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Logo styling for font size and weight */
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* User section styling for layout and spacing */
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Navigation link styling for appearance and hover effect */
+        .nav-link {
+            text-decoration: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Dashboard container for overall layout and centering */
+        .dashboard-container {
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Summary cards grid layout and spacing */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Individual card styling for background, padding, border-radius, shadow, and text alignment */
+        .card {
+            background: rgba(44, 62, 80, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .card h3 {
+            margin: 0;
+            color: #2ecc71;
+            font-size: 18px;
+        }
+
+        .card .amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f1c40f;
+            margin: 10px 0;
+        }
+
+        /* Charts container grid layout and spacing */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        /* Chart card styling, similar to summary cards */
+        .chart-card {
+            background: rgba(44, 62, 80, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            min-height: 400px;
+            display: block;
+            box-sizing: border-box;
+        }
+
+        /* Alert container for fixed positioning of alerts */
+        .alert-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 300px;
+        }
+
+        /* Individual alert styling for appearance, animation, and shadow */
+        .alert {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            color: white;
+            opacity: 0;
+            transform: translateX(100%);
+            animation: slideIn 0.5s forwards;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Specific alert type background gradients */
+        .alert-success { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .alert-warning { background: linear-gradient(135deg, #f1c40f, #f39c12); }
+        .alert-danger { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .alert-info { background: linear-gradient(135deg, #3498db, #2980b9); }
+
+        /* Keyframe animation for sliding in alerts */
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* No data message styling for centering and appearance */
+        .no-data-message {
+            text-align: center;
+            padding: 40px;
+            background: rgba(44, 62, 80, 0.9);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .no-data-message h2 {
+            color: #f1c40f;
+            margin-bottom: 20px;
+        }
+
+        /* Action buttons layout and spacing within the no-data message */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* Individual action button styling for appearance and hover effect */
+        .action-button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading-spinner::after {
+            content: '';
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2ecc71;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            text-align: center;
+            color: #e74c3c;
+            padding: 20px;
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 8px;
+            margin: 10px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Money Matrix</div>
+        <div class="user-section">
+            <span>Welcome, <span id="userName">User</span></span>
+            <a href="mainpage.html" class="nav-link">Home</a>
+            <button onclick="logout()" class="nav-link" style="border: none; cursor: pointer;">Logout</button>
+        </div>
+    </div>
+
+    <div class="alert-container" id="alertContainer"></div>
+
+    <div class="dashboard-container">
+        <div id="noDataMessage" class="no-data-message" style="display: none;">
+            <h2>No Financial Data Available Yet</h2>
+            <p>Start tracking your finances by adding your income, expenses, and savings goals!</p>
+            <div class="action-buttons">
+                <a href="income.html" class="action-button">Add Income</a>
+                <a href="expenses.html" class="action-button">Add Expenses</a>
+            </div>
+        </div>
+
+        <div id="dashboardContent">
+            <div class="loading-spinner" id="loadingSpinner"></div>
+            <div class="error-message" id="errorMessage"></div>
+            
+            <div class="summary-cards">
+                <div class="card">
+                    <h3>Total Income</h3>
+                    <div class="amount" id="totalIncome">₹0</div>
+                </div>
+                <div class="card">
+                    <h3>Total Expenses</h3>
+                    <div class="amount" id="totalExpenses">₹0</div>
+                </div>
+                <div class="card">
+                    <h3>Current Balance</h3>
+                    <div class="amount" id="currentBalance">₹0</div>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Monthly Overview</h3>
+                    <canvas id="monthlyChart"></canvas>
+                    <div id="monthlyChartNoData" class="no-data-message" style="display: none;">No monthly data available for charts.</div>
+                </div>
+                <div class="chart-card">
+                    <h3>Recent Transactions</h3>
+                    <div id="recentTransactions"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to check if a user is logged in by looking at localStorage
+        function checkLogin() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                showAlert('You are not logged in. Please log in to access full features.', 'warning');
+                document.getElementById('userName').textContent = 'Guest';
+                document.getElementById('dashboardContent').style.display = 'none';
+                document.getElementById('noDataMessage').style.display = 'block';
+                return false;
+            }
+            const userInfo = JSON.parse(currentUser);
+            document.getElementById('userName').textContent = userInfo.fullName || 'User';
+            document.getElementById('dashboardContent').style.display = 'block';
+            document.getElementById('noDataMessage').style.display = 'none';
+            return true;
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            showAlert('You have been logged out.', 'info');
+            document.getElementById('userName').textContent = 'Guest';
+            document.getElementById('dashboardContent').style.display = 'none';
+            document.getElementById('noDataMessage').style.display = 'block';
+            window.location.href = 'mainpage.html';
+        }
+
+        function formatCurrency(amount) {
+            return '₹' + parseFloat(amount).toLocaleString('en-IN', {
+                maximumFractionDigits: 2,
+                minimumFractionDigits: 2
+            });
+        }
+
+        function showAlert(message, type = 'info') {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alertContainer.appendChild(alert);
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        function showLoading(show = true) {
+            document.getElementById('loadingSpinner').style.display = show ? 'block' : 'none';
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            if (message) {
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            } else {
+                errorElement.style.display = 'none';
+            }
+        }
+
+        async function updateDashboard() {
+            console.log('updateDashboard called.');
+            if (!checkLogin()) return;
+
+            showLoading(true);
+            showError(null);
+
+            try {
+                const response = await fetch('/dashboard-summary');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+
+                document.getElementById('totalIncome').textContent = formatCurrency(data.totalIncome);
+                document.getElementById('totalExpenses').textContent = formatCurrency(data.totalExpenses);
+                document.getElementById('currentBalance').textContent = formatCurrency(data.balance);
+
+                const transactionsContainer = document.getElementById('recentTransactions');
+                transactionsContainer.innerHTML = '';
+                
+                if (data.recentTransactions.length === 0) {
+                    transactionsContainer.innerHTML = '<p style="text-align: center; color: #bdc3c7;">No recent transactions</p>';
+                } else {
+                    data.recentTransactions.forEach(transaction => {
+                        const transactionEl = document.createElement('div');
+                        transactionEl.style.padding = '10px';
+                        transactionEl.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+                        transactionEl.innerHTML = `
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div style="color: ${transaction.type === 'income' ? '#2ecc71' : '#e74c3c'}">${transaction.category}</div>
+                                    <div style="font-size: 0.8em; color: #bdc3c7">${new Date(transaction.date).toLocaleDateString()}</div>
+                                </div>
+                                <div style="color: ${transaction.type === 'income' ? '#2ecc71' : '#e74c3c'}">${formatCurrency(transaction.amount)}</div>
+                            </div>
+                        `;
+                        transactionsContainer.appendChild(transactionEl);
+                    });
+                }
+
+                // Show or hide no data message
+                document.getElementById('noDataMessage').style.display = 
+                    data.totalIncome === 0 && data.totalExpenses === 0 && data.recentTransactions.length === 0 ? 'block' : 'none';
+                document.getElementById('dashboardContent').style.display = 
+                    data.totalIncome === 0 && data.totalExpenses === 0 && data.recentTransactions.length === 0 ? 'none' : 'block';
+
+                await updateMonthlyChart();
+            } catch (error) {
+                console.error('Error updating dashboard:', error);
+                showError('Failed to load dashboard data. Please try again later.');
+                showAlert('Error updating dashboard data', 'danger');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        async function updateMonthlyChart() {
+            console.log('updateMonthlyChart called.');
+            try {
+                const response = await fetch('/monthly-summary');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+
+                console.log('Monthly summary data received:', data);
+
+                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const chartLabels = [];
+                const incomeData = [];
+                const expenseData = [];
+
+                const allMonths = new Set();
+                data.incomeData.forEach(item => allMonths.add(`${item.year}-${item.month}`));
+                data.expenseData.forEach(item => allMonths.add(`${item.year}-${item.month}`));
+
+                const sortedMonths = Array.from(allMonths).sort().slice(-6);
+                
+                // Calculate total income and total expenses for the pie chart
+                const totalIncome = data.incomeData.reduce((sum, item) => sum + parseFloat(item.total_income || 0), 0);
+                const totalExpenses = data.expenseData.reduce((sum, item) => sum + parseFloat(item.total_expenses || 0), 0);
+
+                // Check if there's any data to display in the chart (for pie chart)
+                const hasChartData = totalIncome > 0 || totalExpenses > 0;
+
+                let chartCanvas = document.getElementById('monthlyChart');
+                const chartNoDataMessage = document.getElementById('monthlyChartNoData');
+                const chartCanvasParent = chartCanvas ? chartCanvas.parentNode : null;
+
+                // Remove and re-add canvas to ensure a clean slate
+                if (chartCanvas && chartCanvasParent) {
+                    chartCanvasParent.removeChild(chartCanvas);
+                    const newChartCanvas = document.createElement('canvas');
+                    newChartCanvas.id = 'monthlyChart';
+                    newChartCanvas.height = '400';
+                    // Re-add the canvas before the no-data message if it exists, otherwise just append
+                    chartCanvasParent.appendChild(newChartCanvas);
+                    chartCanvas = newChartCanvas; // Update reference to the new canvas
+                }
+                const ctx = chartCanvas ? chartCanvas.getContext('2d') : null;
+
+                console.log('Before destroy (old canvas removed): chartCanvas.chart =', chartCanvas ? chartCanvas.chart : 'null');
+
+                // The following destruction logic is largely redundant now but kept for robustness
+                // as the canvas is being re-created each time.
+                if (chartCanvas && chartCanvas.chart && typeof chartCanvas.chart.destroy === 'function') {
+                    chartCanvas.chart.destroy();
+                    console.log('Chart destroyed (stored on canvas). ');
+                } else if (typeof window.monthlyChart === 'object' && window.monthlyChart !== null && typeof window.monthlyChart.destroy === 'function') {
+                    // Fallback for older window.monthlyChart reference if it was still a Chart instance
+                    window.monthlyChart.destroy();
+                    console.log('Chart destroyed (from window.monthlyChart fallback).');
+                } else if (chartCanvas && chartCanvas.chart) {
+                    console.log('chartCanvas.chart exists but destroy is not a function. Clearing canvas (non-Chart.js instance).');
+                } else if (window.monthlyChart) {
+                    console.log('window.monthlyChart exists but not a function. Clearing canvas via fallback (non-Chart.js instance).');
+                }
+
+                if (chartCanvas) {
+                    // No need to manually clear context or reset dimensions as canvas is new
+                    chartCanvas.chart = null; // Ensure the Chart.js instance is explicitly nulled out from canvas
+                }
+                window.monthlyChart = null; // Ensure the global variable is also nulled out
+
+                if (!hasChartData) {
+                    console.log('No chart data. Hiding canvas and showing no-data message.');
+                    chartCanvas.style.display = 'none';
+                    chartNoDataMessage.style.display = 'block';
+                    return; // Exit if no data
+                } else {
+                    console.log('Has chart data. Showing canvas and hiding no-data message.');
+                    chartCanvas.style.display = 'block';
+                    chartNoDataMessage.style.display = 'none';
+                }
+
+                // For a pie chart, we don't iterate through months, we use totals
+                const pieChartLabels = ['Income', 'Expenses'];
+                const pieChartData = [totalIncome, totalExpenses];
+                const pieChartColors = ['#2ecc71', '#e74c3c'];
+
+                console.log('Creating new pie chart with labels:', pieChartLabels, 'data:', pieChartData);
+                if (ctx) {
+                    chartCanvas.chart = new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: pieChartLabels,
+                            datasets: [{
+                                data: pieChartData,
+                                backgroundColor: pieChartColors,
+                                hoverOffset: 4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            layout: {
+                                padding: 30
+                            },
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                    labels: {
+                                        color: '#ecf0f1'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    console.log('New chart instance created and stored on canvas.');
+                } else {
+                    console.error('Canvas context not found for chart creation.');
+                }
+
+            } catch (error) {
+                console.error('Error updating monthly chart:', error);
+                showError('Failed to load chart data. Please try again later.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (checkLogin()) {
+                updateDashboard();
+            }
+        });
+    </script>
+</body>
+</html>

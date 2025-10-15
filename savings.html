@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savings Goals - Money Matrix</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      animation: fadeIn 1s ease-in-out;
+      color: #ecf0f1;
+    }
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+      background: rgba(44, 62, 80, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      animation: slideIn 1s ease-in-out;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #2ecc71, #27ae60, #2ecc71);
+      animation: gradient 3s ease infinite;
+      background-size: 200% 200%;
+    }
+    h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 600;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #2ecc71;
+      font-size: 15px;
+    }
+    .form-group input, select {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      border: 2px solid #2ecc71;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      background: rgba(44, 62, 80, 0.8);
+      color: #ecf0f1;
+    }
+    .form-group input:focus, select:focus {
+      outline: none;
+      border-color: #f1c40f;
+      box-shadow: 0 0 0 3px rgba(241, 196, 15, 0.1);
+    }
+    .form-group input::placeholder {
+      color: #bdc3c7;
+    }
+    .btn {
+      padding: 14px;
+      background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(46, 204, 113, 0.3);
+      background: linear-gradient(135deg, #27ae60 0%, #219a52 100%);
+    }
+    .savings-list {
+      margin-top: 30px;
+    }
+    .savings-list h3 {
+      font-size: 24px;
+      color: #2ecc71;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .savings-list ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    .savings-list li {
+      padding: 16px;
+      background: rgba(46, 204, 113, 0.1);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(46, 204, 113, 0.2);
+    }
+    .savings-list li:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(46, 204, 113, 0.2);
+      border-color: #2ecc71;
+      background: rgba(46, 204, 113, 0.15);
+    }
+    .progress-container {
+      width: 100%;
+      background: rgba(44, 62, 80, 0.8);
+      border-radius: 8px;
+      margin-top: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(46, 204, 113, 0.2);
+    }
+    .progress-bar {
+      height: 10px;
+      background: linear-gradient(90deg, #2ecc71, #27ae60);
+      transition: width 0.3s ease;
+    }
+    .delete-btn {
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+    }
+    .delete-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+      background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Set Your Savings Goals</h2>
+    <div class="form-group">
+      <label for="goalName">Goal Name</label>
+      <input type="text" id="goalName" placeholder="Enter your goal name" required>
+    </div>
+    <div class="form-group">
+      <label for="targetAmount">Target Amount</label>
+      <input type="number" id="targetAmount" placeholder="Enter target amount" required>
+    </div>
+    <div class="form-group">
+      <label for="currentAmount">Current Amount Saved</label>
+      <input type="number" id="currentAmount" placeholder="Enter current savings" required>
+    </div>
+    <div class="form-group">
+      <label for="targetDate">Target Date</label>
+      <input type="date" id="targetDate" required>
+    </div>
+    <button class="btn" onclick="addSavingsGoal()">Add Savings Goal</button>
+
+    <div class="savings-list">
+      <h3>Your Savings Goals</h3>
+      <ul id="savingsList"></ul>
+    </div>
+  </div>
+
+  <script>
+    async function addSavingsGoal() {
+      const goalName = document.getElementById('goalName').value.trim();
+      const targetAmount = document.getElementById('targetAmount').value;
+      const currentAmount = document.getElementById('currentAmount').value;
+      const targetDate = document.getElementById('targetDate').value;
+
+      // Validate all fields
+      if (!goalName || !targetAmount || !currentAmount || !targetDate) {
+        alert('Please fill in all fields');
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:8080/add-savings-goal', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            goalName: goalName,
+            targetAmount: targetAmount,
+            currentAmount: currentAmount,
+            targetDate: targetDate
+          }),
+        });
+
+        if (response.ok) {
+          alert('Savings goal added successfully!');
+          
+          // Calculate and display monthly savings needed
+          const parsedTargetAmount = parseFloat(targetAmount);
+          const parsedCurrentAmount = parseFloat(currentAmount);
+          const amountNeeded = parsedTargetAmount - parsedCurrentAmount;
+
+          if (amountNeeded > 0) {
+              const today = new Date();
+              const target = new Date(targetDate);
+              const monthsRemaining = (target.getFullYear() - today.getFullYear()) * 12 + (target.getMonth() - today.getMonth());
+
+              if (monthsRemaining > 0) {
+                  const monthlySavings = amountNeeded / monthsRemaining;
+                  alert(`To reach your goal of ${goalName} by ${new Date(targetDate).toLocaleDateString()}, you need to save approximately ₹${monthlySavings.toFixed(2)} per month.`);
+              } else {
+                  alert(`You are already at or past your target date for ${goalName}!`);
+              }
+          } else {
+              alert(`Congratulations! You have already met or exceeded your goal for ${goalName}.`);
+          }
+
+          displaySavingsGoals(); // Refresh goals after adding
+          clearForm();
+        } else {
+          const errorText = await response.text();
+          alert(`Failed to add savings goal: ${errorText}`);
+        }
+      } catch (error) {
+        console.error('Error adding savings goal:', error);
+        alert('An error occurred while adding the savings goal.');
+      }
+    }
+
+    async function displaySavingsGoals() {
+      const savingsList = document.getElementById('savingsList');
+      savingsList.innerHTML = '';
+      try {
+        // Fetch dashboard summary data
+        const dashboardResponse = await fetch('http://localhost:8080/dashboard-summary');
+        if (!dashboardResponse.ok) {
+            throw new Error(`HTTP error! status: ${dashboardResponse.status} from dashboard-summary`);
+        }
+        const dashboardData = await dashboardResponse.json();
+        let currentOverallBalance = parseFloat(dashboardData.balance) || 0; // Use 'let' to allow modification
+        console.log('Initial current overall balance from dashboard:', currentOverallBalance);
+
+        const response = await fetch('http://localhost:8080/savings-goals');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const savingsGoals = await response.json();
+
+        if (savingsGoals.length === 0) {
+          savingsList.innerHTML = '<p style="color: #bdc3c7;">No savings goals set yet.</p>';
+          return;
+        }
+
+        let nextGoalFound = false; // Flag to track if we found the next unfulfilled goal
+
+        savingsGoals.forEach(goal => {
+          const savedAmount = parseFloat(goal.current_amount);
+          const targetAmount = parseFloat(goal.target_amount);
+          let combinedAmount = savedAmount; // Start with the manually saved amount
+          let allocatedBalance = 0; // Amount allocated from overall balance to this goal
+
+          if (currentOverallBalance > 0) {
+              const amountNeeded = targetAmount - savedAmount;
+              if (amountNeeded > 0) {
+                  allocatedBalance = Math.min(currentOverallBalance, amountNeeded);
+                  combinedAmount += allocatedBalance;
+                  currentOverallBalance -= allocatedBalance; // Deduct allocated amount from overall balance
+              }
+          }
+
+          const progress = (combinedAmount / targetAmount) * 100;
+          const listItem = document.createElement('li');
+
+          // Add click listener to show monthly savings alert
+          listItem.addEventListener('click', () => showMonthlySavingsAlert(goal));
+
+          listItem.innerHTML = `
+          <div>
+            <strong>${goal.goal_name}</strong><br>
+            Progress: ₹${combinedAmount.toFixed(2)} / ₹${targetAmount.toFixed(2)}<br>
+            (Saved: ₹${savedAmount.toFixed(2)} ${allocatedBalance > 0 ? `+ Allocated: ₹${allocatedBalance.toFixed(2)}` : ''})<br>
+            Target Date: ${new Date(goal.target_date).toLocaleDateString()}
+            <div class="progress-container">
+              <div class="progress-bar" style="width: ${Math.min(100, progress)}%"></div>
+            </div>
+          </div>
+          <button class="delete-btn" onclick="event.stopPropagation(); deleteSavingsGoal(${goal.id})">Delete</button>
+        `;
+          savingsList.appendChild(listItem);
+
+          // Check for the next sequential goal with no manually entered savings
+          if (!nextGoalFound && combinedAmount < targetAmount) {
+              // This is the first unfulfilled goal
+              nextGoalFound = true;
+              if (savedAmount === 0) {
+                  alert(`Your next goal: '${goal.goal_name}' has no dedicated savings yet. Start saving today!`);
+              }
+          }
+        });
+      } catch (error) {
+        console.error('Error fetching savings goals or dashboard summary:', error);
+        savingsList.innerHTML = '<p style="color: #e74c3c;">Failed to load savings goals.</p>';
+      }
+    }
+
+    async function deleteSavingsGoal(id) {
+      if (!confirm('Are you sure you want to delete this savings goal?')) {
+        return;
+      }
+      try {
+        const response = await fetch(`http://localhost:8080/delete-savings-goal/${id}`, {
+          method: 'DELETE',
+        });
+
+        if (response.ok) {
+          alert('Savings goal deleted successfully!');
+          displaySavingsGoals(); // Refresh goals after deletion
+        } else {
+          const errorText = await response.text();
+          alert(`Failed to delete savings goal: ${errorText}`);
+        }
+      } catch (error) {
+        console.error('Error deleting savings goal:', error);
+        alert('An error occurred while deleting the savings goal.');
+      }
+    }
+
+    function clearForm() {
+      document.getElementById('goalName').value = '';
+      document.getElementById('targetAmount').value = '';
+      document.getElementById('currentAmount').value = '';
+      document.getElementById('targetDate').value = '';
+    }
+
+    // Display existing goals on page load
+    document.addEventListener('DOMContentLoaded', displaySavingsGoals);
+
+    // Reusable function to calculate and show monthly savings needed
+    function showMonthlySavingsAlert(goal) {
+        const parsedSavedAmount = parseFloat(goal.current_amount);
+        const parsedTargetAmount = parseFloat(goal.target_amount);
+        const targetDate = goal.target_date;
+
+        const amountNeeded = parsedTargetAmount - parsedSavedAmount;
+
+        if (amountNeeded > 0) {
+            const today = new Date();
+            const target = new Date(targetDate);
+            // Calculate months remaining, ensuring it's at least 1 if target is in current month or very near.
+            let monthsRemaining = (target.getFullYear() - today.getFullYear()) * 12 + (target.getMonth() - today.getMonth());
+            if (monthsRemaining <= 0) {
+                monthsRemaining = 1; // Assume at least 1 month if date is current or past
+            }
+
+            const monthlySavings = amountNeeded / monthsRemaining;
+            alert(`Goal: ${goal.goal_name}\nTo reach your goal, you need to save approximately ₹${monthlySavings.toFixed(2)} per month.`);
+        } else {
+            alert(`Goal: ${goal.goal_name}\nCongratulations! You have already met or exceeded this goal.`);
+        }
+    }
+  </script>
+</body>
+</html>

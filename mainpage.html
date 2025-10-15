@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Tracker Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: #ecf0f1;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 1.5s;
+    }
+    .header .logo {
+      width: 50px;
+      height: 50px;
+      background: rgba(241, 196, 15, 0.2);
+      backdrop-filter: blur(5px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: bold;
+      color: #f1c40f;
+      animation: pulse 2s infinite;
+      border: 2px solid #f1c40f;
+    }
+    .header .application-name {
+      flex-grow: 1;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    .header .user-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .header .welcome-text {
+      font-size: 16px;
+      color: white;
+      font-weight: 500;
+    }
+    .header .nav-link {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: rgba(241, 196, 15, 0.2);
+      border: 1px solid rgba(241, 196, 15, 0.3);
+    }
+    .header .nav-link:hover {
+      background: rgba(241, 196, 15, 0.3);
+      transform: translateY(-2px);
+    }
+    .header .logout-btn {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .header .logout-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+    }
+    .hero-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px;
+      background: rgba(44, 62, 80, 0.9);
+      border-radius: 20px;
+      margin: 20px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      animation: slideIn 1.5s;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #2ecc71, #27ae60, #2ecc71);
+      animation: gradient 3s ease infinite;
+      background-size: 200% 200%;
+    }
+    .hero-section h1 {
+      font-size: 40px;
+      background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      font-weight: 600;
+      animation: fadeInUp 2s;
+    }
+    .hero-section p {
+      font-size: 18px;
+      color: #bdc3c7;
+      margin-bottom: 30px;
+      line-height: 1.6;
+      animation: fadeInUp 2.5s;
+    }
+    .buttons-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .button {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(46, 204, 113, 0.3);
+      background: linear-gradient(135deg, #27ae60 0%, #219a52 100%);
+    }
+    .button::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: rgba(241, 196, 15, 0.1);
+      transform: rotate(45deg);
+      transition: all 0.3s ease;
+    }
+    .button:hover::after {
+      transform: rotate(45deg) translate(50%, 50%);
+    }
+    .features-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      margin: 20px;
+      animation: fadeIn 2s;
+    }
+    .feature-card {
+      background: rgba(44, 62, 80, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      text-align: center;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      border-color: rgba(241, 196, 15, 0.5);
+    }
+    .feature-card h3 {
+      font-size: 24px;
+      color: #2ecc71;
+      margin-bottom: 15px;
+    }
+    .feature-card p {
+      color: #bdc3c7;
+      line-height: 1.6;
+    }
+    .picture-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px;
+      margin: 20px;
+      background: rgba(44, 62, 80, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 2s;
+      gap: 40px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+    .picture-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #2ecc71, #27ae60, #2ecc71);
+      animation: gradient 3s ease infinite;
+      background-size: 200% 200%;
+    }
+    .picture-section .image-container img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .picture-section .image-container img:hover {
+      transform: scale(1.02);
+    }
+    .picture-section .text-container {
+      flex: 1;
+      padding: 20px;
+    }
+    .picture-section .text-container h2 {
+      font-size: 32px;
+      background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .picture-section .text-container p {
+      font-size: 16px;
+      color: #bdc3c7;
+      line-height: 1.8;
+    }
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+      color: white;
+      font-size: 14px;
+      font-weight: 400;
+      animation: fadeInUp 1s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @media (max-width: 768px) {
+      .picture-section {
+        flex-direction: column;
+      }
+      .header .nav-link {
+        font-size: 16px;
+        padding: 6px 12px;
+      }
+      .hero-section h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">MM</div>
+    <div class="application-name">money matrix</div>
+    <div class="user-section">
+      <span class="welcome-text">Welcome, <span id="userName"></span></span>
+      <a href="aboutus.html" class="nav-link">About Us</a>
+      <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <h1>Welcome to money matrix!</h1>
+    <p>Take control of your finances with ease. Track your income, manage expenses, and reach your savings goals effortlessly.</p>
+    <div class="buttons-container">
+      <a href="income.html" class="button">Track Income</a>
+      <a href="expenses.html" class="button">Manage Expenses</a>
+      <a href="savings.html" class="button">Set Goals</a>
+      <a href="dashboard.html" class="button">View Dashboard</a>
+    </div>
+  </div>
+
+  <!-- Picture Section -->
+  <div class="picture-section">
+    <div class="image-container">
+      <img src="pic1.webp" alt="Financial Success">
+    </div>
+    <div class="text-container">
+      <h2>Achieve Financial Freedom</h2>
+      <p>
+        Track your coins effortlessly with our real-time coin tracking system.Stay updated on your transactions and balances at all times.Enjoy a seamless experience and take control of your coin assets today.Join us now and simplify your coin management!
+      </p>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="features-section">
+    <h2>Why to Choose money matrix?</h2>
+    <p>Our intuitive platform provides tools to help you monitor your financial health, plan for the future, and make informed decisions.</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>money matrix &copy; 2025 | All Rights Reserved</p>
+  </div>
+
+  <script>
+    // Check if user is logged in
+    const currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) {
+      window.location.href = 'login.html';
+    }
+
+    // Parse user info
+    const userInfo = JSON.parse(currentUser);
+
+    // Add logout function
+    function logout() {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'login.html';
+    }
+
+    // Update welcome message when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('userName').textContent = userInfo.fullName;
+    });
+  </script>
+
+</body>
+</html>

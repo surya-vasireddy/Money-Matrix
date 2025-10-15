@@ -1,0 +1,47 @@
+
+Server running successfully!
+You can access the application at:
+- Dashboard: http://localhost:8080/dashboard.html
+- Main page: http://localhost:8080
+- Income tracker: http://localhost:8080/income.html
+- Expense tracker: http://localhost:8080/expenses.html
+- Savings tracker: http://localhost:8080/savings.html
+
+Connected to MySQL database successfully!
+404 Error for path: /favicon.ico
+Received request for /monthly-summary
+Monthly Income Raw Results: [
+  { year: 2025, month: 7, total_income: '50000.00' },
+  { year: 2025, month: 6, total_income: '130000.00' }
+]
+Monthly Expense Raw Results: [ { year: 2025, month: 6, total_expenses: '44000.00' } ]
+Sending monthly summary response: {
+  incomeData: [
+    { year: 2025, month: 7, total_income: '50000.00' },
+    { year: 2025, month: 6, total_income: '130000.00' }
+  ],
+  expenseData: [ { year: 2025, month: 6, total_expenses: '44000.00' } ]
+}
+Received POST request for /add-income with data: {
+  incomeType: 'monthly',
+  source: 'salary',
+  amount: 12000,
+  incomeDate: '2025-06-02'
+}
+Income added successfully!
+Received GET request for /savings-goals
+Savings goals fetched successfully!
+Received request for /monthly-summary
+Monthly Income Raw Results: [
+  { year: 2025, month: 7, total_income: '50000.00' },
+  { year: 2025, month: 6, total_income: '142000.00' }
+]
+Monthly Expense Raw Results: [ { year: 2025, month: 6, total_expenses: '44000.00' } ]
+Sending monthly summary response: {
+  incomeData: [
+    { year: 2025, month: 7, total_income: '50000.00' },
+    { year: 2025, month: 6, total_income: '142000.00' }
+  ],
+  expenseData: [ { year: 2025, month: 6, total_expenses: '44000.00' } ]
+}
+^C
